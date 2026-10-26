@@ -25,6 +25,24 @@ const GitHubIcon = () => (
 
 const projects = [
   {
+    name: 'Northstar',
+    achievement: null,
+    description: 'Autonomous (self-driving) warehouse rover you can watch in 3D. Custom-trained neural network plans several possible routes through a busy facility and picks the safest one, while Control-Barrier Functions automatically correct risky steering or braking. Safety layer dropped collisions from 9 of 12 test runs to none.',
+    tech: ['PyTorch', 'FastAPI (Python)', 'React', 'Three.js'],
+    image: '/northstar-demo.png',
+    repo: 'https://github.com/taran-r/northstar',
+    accent: 'from-amber-400 to-yellow-600',
+  },
+  {
+    name: 'Swarm',
+    achievement: '1st Place AMD Technologies Challenge at KnightHacks 2026',
+    description: '3D training tool where you build an air defense and then face a swarm of attack drones. Neural network trained through AMD ROCm taught the drones how to sneak through radar shadows and gaps, getting through 2.5 times more often than a standard pathfinding attacker. Replay the attack after each run, see what the drones were thinking, and find the holes in your defense.',
+    tech: ['FastAPI (Python)', 'Three.js', 'AMD ROCm', 'PyTorch'],
+    image: '/swarm-demo.jpg',
+    repo: 'https://github.com/ian-kr/Swarm',
+    accent: 'from-emerald-500 to-lime-600',
+  },
+  {
     name: 'Insighter',
     achievement: '2nd Place Capital One & Top 3 First Time Hacker at ShellHacks 2025',
     description: 'AI-powered financial analysis dashboard democratizing Bloomberg Terminal-like tools ($30k+ platforms). Features live market data with specialized AI agents for research, portfolio advice, and sentiment analysis in an interactive multitasking interface.',
@@ -54,7 +72,7 @@ const projects = [
   {
     name: 'Personal Portfolio Website',
     achievement: null,
-    description: 'Modern, responsive portfolio with clean design, smooth animations, and dark mode support.',
+    description: 'This site :)',
     tech: ['Next.js (TypeScript)', 'React', 'Tailwind CSS'],
     image: '/portfolio.png',
     repo: 'https://github.com/taran-r/taran-r.github.io',
