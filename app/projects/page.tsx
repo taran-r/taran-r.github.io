@@ -4,14 +4,19 @@ import Link from 'next/link';
 import { useState } from 'react';
 import ShaderGradientBg from '../components/ShaderGradientBg';
 
-function ProjectImage({ src, alt, name, accent }: { src: string; alt: string; name: string; accent: string }) {
+function ProjectImage({ src, alt, name, accent, position }: { src: string; alt: string; name: string; accent: string; position?: 'top' | 'center' }) {
   const [error, setError] = useState(false);
   return (
     <div className={`absolute inset-0 bg-gradient-to-br ${accent} flex items-center justify-center text-white/90 font-semibold overflow-hidden`}>
       {error ? (
         <span className="text-2xl">{name}</span>
       ) : (
-        <img src={src} alt={alt} className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" onError={() => setError(true)} />
+        <img
+          src={src}
+          alt={alt}
+          className={`w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500 ${position === 'top' ? 'object-top' : 'object-center'}`}
+          onError={() => setError(true)}
+        />
       )}
     </div>
   );
@@ -48,17 +53,28 @@ const projects = [
     description: 'AI-powered financial analysis dashboard democratizing Bloomberg Terminal-like tools ($30k+ platforms). Features live market data with specialized AI agents for research, portfolio advice, and sentiment analysis in an interactive multitasking interface.',
     tech: ['FastAPI (Python)', 'Next.js (TypeScript)', 'React', 'Node.js'],
     image: '/insighter-demo.png',
+    imagePosition: 'top' as const,
     repo: 'https://github.com/taran-r/Insighter',
     accent: 'from-emerald-500 to-teal-600',
   },
   {
     name: '(L)Earning',
     achievement: null,
-    description: 'Educational fintech platform helping students/travelers understand WHY transportation spending adds up, not just HOW MUCH. Analyzes transaction data to reveal hidden fees, convenience tradeoffs, and spending patterns with AI explanations. Makes financial literacy accessible without rigid budgets.',
+    description: 'Trip spending dashboard for flights, transit, and rideshares. Shows the total, a day-by-day timeline with cost spikes, an expense breakdown, and a savings estimate. A chat answers questions about a day or a charge, and a travel education section explains the patterns behind the spending.',
     tech: ['FastAPI (Python)', 'Next.js (TypeScript)', 'React', 'Node.js'],
     image: '/(L)earning dash.png',
+    imagePosition: 'top' as const,
     repo: 'https://github.com/taran-r/-L-Earning',
     accent: 'from-violet-500 to-fuchsia-600',
+  },
+  {
+    name: 'CircuitRoute',
+    achievement: null,
+    description: 'PCB auto-routing simulator that builds random boards and compares Dijkstra and A* as they connect each wire. A* finds the same routes faster by searching far fewer cells, especially on longer wires.',
+    tech: ['C++', 'Python', 'Matplotlib', 'Tkinter'],
+    image: '/circuitroute-demo.png',
+    repo: 'https://github.com/taran-r/CircuitRoute',
+    accent: 'from-indigo-500 to-blue-700',
   },
   {
     name: 'UF Study Buddy',
@@ -104,7 +120,7 @@ export default function Projects() {
             >
               <div className="flex flex-col lg:flex-row">
                 <div className="lg:w-2/5 relative h-56 lg:h-auto lg:min-h-[280px]">
-                  <ProjectImage src={project.image} alt={project.name} name={project.name} accent={project.accent} />
+                  <ProjectImage src={project.image} alt={project.name} name={project.name} accent={project.accent} position={'imagePosition' in project ? project.imagePosition : undefined} />
                 </div>
                 <div className="lg:w-3/5 p-8 lg:p-10 flex flex-col justify-center">
                   <div className="flex items-start justify-between gap-4 mb-3">
